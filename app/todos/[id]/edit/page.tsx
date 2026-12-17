@@ -6,11 +6,9 @@ import { useParams, useRouter } from 'next/navigation';
 
 import React, { useEffect, useState } from 'react'
 
-export default function EditTodoPage() {
+export function EditTodoContent({ id }: { id: string }) {
   const router = useRouter();
-  const params = useParams();
 
-  const id = params.id as string;
 
   const todo = useTodoStore((state) => state.todos.find(t => t.id === id));
   const updateTodo = useTodoStore((state) => state.updateTodo)
@@ -76,4 +74,9 @@ export default function EditTodoPage() {
       </form>
     </div>
   )
+}
+
+export default function EditTodoPage() {
+  const params = useParams();
+  return <EditTodoContent id={params.id as string} />;
 }
